@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Nhạc Thầy Tường – Kết nối đam mê, khơi nguồn cảm xúc</title>
+  <meta name="description" content="Lớp Nhạc Thầy Tường – dạy Organ, Piano, Guitar tại Thị trấn Trung Phước. Học cả tuần, mở thêm lớp Thứ 7 – Chủ nhật. Mỗi học viên chọn 2 buổi/tuần, mỗi buổi 60 phút. Liên hệ 0339 016 503." />
+  <meta name="keywords" content="lớp nhạc, học đàn, organ, piano, guitar, Trung Phước, Nông Sơn, Thầy Tường, tuyển sinh" />
+  <meta name="theme-color" content="#0b1a4a" />
+
+  <!-- Open Graph (hiển thị khi chia sẻ lên Facebook / Zalo) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lớp Nhạc Thầy Tường – Tuyển sinh đợt 3" />
+  <meta property="og:description" content="Học Organ, Piano, Guitar tại Thị trấn Trung Phước. Mở thêm lớp Thứ 7 – CN. Liên hệ 0339 016 503." />
+  <meta property="og:image" content="assets/images/poster-dot3.jpg" />
+
+  <link rel="icon" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Lớp Nhạc Thầy Tường",
+    "slogan": "Kết nối đam mê – khơi nguồn cảm xúc",
+    "description": "Lớp dạy Organ, Piano, Guitar tại Thị trấn Trung Phước.",
+    "telephone": "+84339016503",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Phòng Âm Nhạc – dưới khán đài sân vận động xã Nông Sơn (bên trái chợ đêm)",
+      "addressLocality": "Thị trấn Trung Phước",
+      "addressCountry": "VN"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="loader__text">Lớp Nhạc Thầy Tường</p>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="brand" aria-label="Lớp Nhạc Thầy Tường – Trang chủ">
+        <img src="assets/images/logo.png" alt="Logo Lớp Nhạc Thầy Tường" class="brand__logo" width="44" height="44" />
+        <span class="brand__text">
+          <span class="brand__small">Lớp Nhạc</span>
+          <span class="brand__name">Thầy Tường</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Điều hướng chính">
+        <a href="#home" class="nav__link is-active">Trang chủ</a>
+        <a href="#courses" class="nav__link">Khóa học</a>
+        <a href="#schedule" class="nav__link">Lịch học</a>
+        <a href="#try" class="nav__link">Thử chơi đàn</a>
+        <a href="#teacher" class="nav__link">Giáo viên</a>
+        <a href="#location" class="nav__link">Địa điểm</a>
+        <a href="#faq" class="nav__link">Hỏi đáp</a>
+        <a href="#register" class="btn btn--primary btn--sm nav__cta">Đăng ký ngay</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas class="hero__notes" id="notesCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-reveal>
+            <span class="pulse-dot"></span> Tuyển sinh đợt 3 · Mở thêm lớp Thứ 7 – Chủ nhật
+          </p>
+
+          <h1 class="hero__title" data-reveal style="--d:.1s">
+            <span class="hero__title-small">Lớp Nhạc</span>
+            <span class="hero__title-big">Thầy Tường</span>
+          </h1>
+
+          <p class="hero__slogan" data-reveal style="--d:.2s">
+            <span class="brush">Kết nối đam mê – khơi nguồn cảm xúc</span>
+          </p>
+
+          <p class="hero__lead" data-reveal style="--d:.3s">
+            Học <span class="rotator" id="rotator">Organ</span><span class="caret">|</span>
+            cùng Thầy Tường tại Thị trấn Trung Phước – học cả tuần, chọn 2 buổi phù hợp với bạn,
+            phù hợp cho cả người mới bắt đầu và các em đã biết đàn.
+          </p>
+
+          <div class="hero__actions" data-reveal style="--d:.4s">
+            <a href="#register" class="btn btn--primary btn--lg">
+              Đăng ký học ngay
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>
+            </a>
+            <a href="tel:0339016503" class="btn btn--ghost btn--lg">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+              0339 016 503
+            </a>
+          </div>
+
+          <ul class="hero__chips" data-reveal style="--d:.5s">
+            <li><span class="chip-dot" style="--c:#ffc93c"></span>Organ</li>
+            <li><span class="chip-dot" style="--c:#7dd3fc"></span>Piano</li>
+            <li><span class="chip-dot" style="--c:#fb923c"></span>Guitar</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--d:.2s" id="heroVisual">
+          <div class="vinyl" aria-hidden="true"><div class="vinyl__label"><img src="assets/images/logo.png" alt="" /></div></div>
+          <div class="photo-frame">
+            <img src="assets/images/teacher.jpg" alt="Thầy Tường chơi guitar bên đàn organ" width="556" height="780" />
+          </div>
+          <div class="float-card float-card--a">
+            <span class="float-card__icon">🗓️</span>
+            <div><strong>Thứ 2 → Chủ nhật</strong><small>Có lớp cả tuần</small></div>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__icon">⏰</span>
+            <div><strong>2 buổi / tuần</strong><small>Mỗi buổi 60 phút</small></div>
+          </div>
+          <div class="float-card float-card--c">
+            <div class="mini-eq"><span></span><span></span><span></span><span></span></div>
+            <div><strong>Học là chơi được</strong><small>Thực hành mỗi buổi</small></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#courses" class="scroll-hint" aria-label="Cuộn xuống">
+        <span class="scroll-hint__mouse"></span>
+      </a>
+
+      <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z" fill="currentColor"/>
+      </svg>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat" data-reveal>
+          <strong><span data-count="3">0</span> môn</strong>
+          <span>Organ · Piano · Guitar</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.1s">
+          <strong><span data-count="7">0</span> ngày</strong>
+          <span>Có lớp từ Thứ 2 đến Chủ nhật</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.2s">
+          <strong><span data-count="2">0</span> buổi</strong>
+          <span>Mỗi tuần, tự chọn theo lịch</span>
+        </div>
+        <div class="stat" data-reveal style="--d:.3s">
+          <strong><span data-count="60">0</span> phút</strong>
+          <span>Mỗi buổi học tập trung</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Tuyển sinh đợt 3</span><i>♪</i><span>Mở thêm lớp Thứ 7 – CN</span><i>♫</i>
+        <span>Organ</span><i>♪</i><span>Piano</span><i>♫</i><span>Guitar</span><i>♬</i>
+        <span>Kết nối đam mê – khơi nguồn cảm xúc</span><i>♫</i>
+        <span>Tuyển sinh đợt 3</span><i>♪</i><span>Mở thêm lớp Thứ 7 – CN</span><i>♫</i>
+        <span>Organ</span><i>♪</i><span>Piano</span><i>♫</i><span>Guitar</span><i>♬</i>
+        <span>Kết nối đam mê – khơi nguồn cảm xúc</span><i>♫</i>
+      </div>
+    </div>
+
+    <!-- ============ COURSES ============ -->
+    <section class="section courses" id="courses">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__kicker">Khóa học</p>
+          <h2 class="section__title">Ba nhạc cụ – <span class="hl">một niềm đam mê</span></h2>
+          <p class="section__desc">Chọn nhạc cụ bạn yêu thích. Mỗi khóa học đi từ nền tảng đến thực hành bài hát, giúp bạn tự tin chơi nhạc sau từng buổi học.</p>
+        </header>
+
+        <div class="courses__grid">
+          <!-- Organ -->
+          <article class="course" data-reveal data-tilt style="--accent:#ffc93c; --accent-2:#ffe9a8">
+            <div class="course__icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="6" y="18" width="52" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+                <rect x="10" y="22" width="44" height="6" rx="1.5" fill="currentColor" opacity=".25"/>
+                <path d="M14 30v8M20 30v8M26 30v8M32 30v8M38 30v8M44 30v8M50 30v8" stroke="currentColor" stroke-width="2.4"/>
+                <path d="M16 40l-6 18M48 40l6 18M13 50h38" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="course__title">Organ</h3>
+            <p class="course__tag">Đệm hát, hòa âm, tiết tấu sôi động</p>
+            <p class="course__when">🗓️ Học Thứ 2 → Chủ nhật</p>
+            <ul class="course__list">
+              <li>Làm quen bàn phím, tư thế, ngón tay</li>
+              <li>Hợp âm cơ bản &amp; cách đệm hát</li>
+              <li>Sử dụng tiết tấu (style), tiếng (voice)</li>
+              <li>Chơi trọn vẹn các bài hát quen thuộc</li>
+            </ul>
+            <button class="btn btn--course" data-pick-course="Organ">Đăng ký Organ</button>
+          </article>
+
+          <!-- Piano -->
+          <article class="course course--featured" data-reveal data-tilt style="--d:.1s; --accent:#7dd3fc; --accent-2:#d7f1ff">
+            <span class="course__badge">Mới: lớp T7 – CN</span>
+            <div class="course__icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="6" y="14" width="52" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M16 14v36M26 14v36M38 14v36M48 14v36" stroke="currentColor" stroke-width="2"/>
+                <rect x="13" y="14" width="6" height="20" rx="1" fill="currentColor"/>
+                <rect x="23" y="14" width="6" height="20" rx="1" fill="currentColor"/>
+                <rect x="35" y="14" width="6" height="20" rx="1" fill="currentColor"/>
+                <rect x="45" y="14" width="6" height="20" rx="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="course__title">Piano</h3>
+            <p class="course__tag">Nền tảng âm nhạc vững chắc, tinh tế</p>
+            <p class="course__when">🗓️ Học Thứ 2 → Chủ nhật</p>
+            <ul class="course__list">
+              <li>Đọc nốt nhạc, nhịp phách căn bản</li>
+              <li>Luyện ngón, phối hợp hai tay</li>
+              <li>Kỹ thuật biểu cảm: mạnh – nhẹ, legato</li>
+              <li>Tác phẩm và bài hát theo trình độ</li>
+            </ul>
+            <button class="btn btn--course" data-pick-course="Piano">Đăng ký Piano</button>
+          </article>
+
+          <!-- Guitar -->
+          <article class="course" data-reveal data-tilt style="--d:.2s; --accent:#fb923c; --accent-2:#ffe0c7">
+            <div class="course__icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M40.5 23.5l13-13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M50 6l8 8-3 3-8-8z" fill="currentColor"/>
+                <path d="M36.7 27.3c-2.3-2.3-6.2-1.8-8 1-1 1.6-2.7 2.4-4.5 2.2-3.5-.4-7.2.9-9.7 3.9-4.2 4.9-3.6 12.4 1.2 17.2s12.3 5.4 17.2 1.2c3-2.5 4.3-6.2 3.9-9.7-.2-1.8.6-3.5 2.2-4.5 2.8-1.8 3.3-5.7 1-8z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="27" cy="37" r="4" fill="currentColor"/>
+                <path d="M18 46l6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="course__title">Guitar</h3>
+            <p class="course__tag">Đệm hát cùng bạn bè, tự do sáng tạo</p>
+            <p class="course__when">🗓️ Học Thứ 2 → Thứ 6</p>
+            <ul class="course__list">
+              <li>Cách cầm đàn, lên dây, bấm hợp âm</li>
+              <li>Các điệu cơ bản: Slow, Ballad, Boston…</li>
+              <li>Kỹ thuật quạt chả, rải dây (arpeggio)</li>
+              <li>Vừa đàn vừa hát trọn vẹn bài hát</li>
+            </ul>
+            <button class="btn btn--course" data-pick-course="Guitar">Đăng ký Guitar</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE ============ -->
+    <section class="section schedule" id="schedule">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__kicker">Tuyển sinh đợt 3 – đang nhận đăng ký</p>
+          <h2 class="section__title">Lịch học <span class="hl">cả tuần</span></h2>
+          <p class="section__desc">Mỗi học viên chọn <b>2 buổi/tuần</b>, mỗi buổi <b>60 phút</b>. Mở thêm lớp <b>Thứ 7 – Chủ nhật</b> cho Piano / Organ. Nhấn vào khung giờ để chọn lịch.</p>
+        </header>
+
+        <div class="tt-toolbar" data-reveal>
+          <div class="tt-filter" role="tablist" aria-label="Lọc lịch theo môn">
+            <button class="tt-filter__btn is-active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+            <button class="tt-filter__btn" data-filter="Piano" role="tab" aria-selected="false">🎹 Piano / Organ</button>
+            <button class="tt-filter__btn" data-filter="Guitar" role="tab" aria-selected="false">🎸 Guitar</button>
+          </div>
+          <div class="live-status" id="liveStatus">
+            <span class="live-status__dot"></span>
+            <span id="liveText">Đang tính lịch học tiếp theo…</span>
+            <span class="live-status__countdown" id="countdown"></span>
+          </div>
+        </div>
+
+        <div class="timetable" id="timetable" data-reveal aria-label="Thời khóa biểu"></div>
+
+        <div class="tt-legend" data-reveal>
+          <span><i class="lg lg--all"></i>Guitar · Piano · Organ</span>
+          <span><i class="lg lg--key"></i>Chỉ Piano / Organ</span>
+          <span><i class="lg lg--picked"></i>Buổi bạn đã chọn</span>
+          <span class="tt-picked" id="ttPicked">Chưa chọn buổi nào</span>
+        </div>
+
+        <div class="perks" data-reveal>
+          <div class="perk"><span>✅</span><div><b>Học 2 buổi/tuần</b><small>Chủ động chọn lịch phù hợp với thời gian của mình</small></div></div>
+          <div class="perk"><span>⏱️</span><div><b>Mỗi buổi 60 phút</b><small>Học tập trung, thực hành ngay trên đàn</small></div></div>
+          <div class="perk"><span>🌱</span><div><b>Mọi trình độ</b><small>Phù hợp cho học sinh mới bắt đầu và các em đã biết đàn</small></div></div>
+        </div>
+
+        <ol class="steps" data-reveal>
+          <li><b>1</b><div><h4>Chọn lịch</h4><p>Chọn môn và 2 buổi học trong tuần.</p></div></li>
+          <li><b>2</b><div><h4>Đăng ký</h4><p>Điền form hoặc gọi/nhắn tin cho thầy.</p></div></li>
+          <li><b>3</b><div><h4>Tư vấn</h4><p>Thầy liên hệ lại, xác nhận lịch học.</p></div></li>
+          <li><b>4</b><div><h4>Vào lớp</h4><p>Bắt đầu hành trình âm nhạc của bạn.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TRY INSTRUMENTS ============ -->
+    <section class="section try" id="try">
+      <div class="container">
+        <header class="section__head section__head--light" data-reveal>
+          <p class="section__kicker">Trải nghiệm</p>
+          <h2 class="section__title">Thử chơi đàn <span class="hl hl--yellow">ngay trên website</span></h2>
+          <p class="section__desc">Chọn nhạc cụ – đàn và âm thanh sẽ đổi theo. Dùng chuột, cảm ứng hoặc bàn phím máy tính để chơi.</p>
+        </header>
+
+        <div class="studio" id="studio" data-reveal>
+          <div class="studio__top">
+            <div class="instrument-tabs" role="tablist" aria-label="Chọn nhạc cụ">
+              <button class="instrument-tab is-active" role="tab" aria-selected="true" data-instrument="piano">🎹 Piano</button>
+              <button class="instrument-tab" role="tab" aria-selected="false" data-instrument="organ">🎶 Organ</button>
+              <button class="instrument-tab" role="tab" aria-selected="false" data-instrument="guitar">🎸 Guitar</button>
+            </div>
+            <div class="studio__display">
+              <span class="studio__note" id="noteName">♪</span>
+              <span class="studio__hint" id="noteHint">Chạm một phím để bắt đầu</span>
+            </div>
+            <button class="btn btn--primary btn--sm" id="demoBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5.1v13.8a1 1 0 0 0 1.5.9l10.6-6.9a1 1 0 0 0 0-1.7L9.5 4.2A1 1 0 0 0 8 5.1z"/></svg>
+              <span id="demoLabel">Nghe “Kìa con bướm vàng”</span>
+            </button>
+          </div>
+
+          <canvas class="studio__viz" id="vizCanvas" aria-hidden="true"></canvas>
+
+          <div class="stage">
+            <!-- PIANO -->
+            <div class="inst inst--piano is-active" data-panel="piano">
+              <div class="piano">
+                <div class="piano__fallboard">
+                  <span class="piano__brand">Thầy Tường</span>
+                  <span class="piano__model">GRAND PIANO</span>
+                </div>
+                <div class="piano__felt"></div>
+                <div class="keyboard keyboard--piano" data-keyboard="piano" aria-label="Bàn phím piano"></div>
+                <div class="piano__bottom">
+                  <span class="piano__tip">Phím máy tính: <kbd>Z</kbd>–<kbd>M</kbd> · <kbd>Q</kbd>–<kbd>U</kbd></span>
+                  <button class="pedal" id="pedalBtn" aria-pressed="false">
+                    <span class="pedal__shape"></span> Pedal ngân <kbd>Space</kbd>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ORGAN -->
+            <div class="inst inst--organ" data-panel="organ">
+              <div class="organ">
+                <div class="organ__panel">
+                  <div class="speaker" aria-hidden="true"></div>
+                  <div class="organ__center">
+                    <div class="lcd" aria-live="polite">
+                      <div class="lcd__row"><span>VOICE</span><b id="lcdVoice">ORGAN</b></div>
+                      <div class="lcd__row"><span>STYLE</span><b id="lcdStyle">BOLERO</b></div>
+                      <div class="lcd__row"><span>TEMPO</span><b id="lcdTempo">84</b>
+                        <span class="lcd__beats" id="lcdBeats"><i></i><i></i><i></i><i></i></span>
+                      </div>
+                    </div>
+                    <div class="organ__controls">
+                      <div class="organ__group">
+                        <small>Tiếng (Voice)</small>
+                        <div class="organ__btns">
+                          <button class="obtn is-active" data-voice="organ">Organ</button>
+                          <button class="obtn" data-voice="epiano">E.Piano</button>
+                          <button class="obtn" data-voice="strings">Strings</button>
+                          <button class="obtn" data-voice="piano">Piano</button>
+                        </div>
+                      </div>
+                      <div class="organ__group">
+                        <small>Điệu (Style)</small>
+                        <div class="organ__btns">
+                          <button class="obtn is-active" data-style="bolero">Bolero</button>
+                          <button class="obtn" data-style="pop">Pop</button>
+                          <button class="obtn" data-style="chacha">Cha cha</button>
+                        </div>
+                      </div>
+                      <div class="organ__group organ__group--transport">
+                        <small>Nhịp điệu</small>
+                        <div class="organ__btns">
+                          <button class="obtn obtn--start" id="rhythmBtn">▶ Start</button>
+                          <button class="obtn obtn--sq" data-tempo="-5" aria-label="Giảm tempo">−</button>
+                          <button class="obtn obtn--sq" data-tempo="5" aria-label="Tăng tempo">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="speaker" aria-hidden="true"></div>
+                </div>
+                <div class="keyboard keyboard--organ" data-keyboard="organ" aria-label="Bàn phím organ"></div>
+              </div>
+            </div>
+
+            <!-- GUITAR -->
+            <div class="inst inst--guitar" data-panel="guitar">
+              <div class="chords" id="chords" aria-label="Hợp âm"></div>
+              <div class="guitar" id="guitar">
+                <div class="guitar__head" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="guitar__neck" id="guitarNeck" aria-label="Cần đàn – chạm để gảy nốt"></div>
+                <div class="guitar__body" id="guitarBody" aria-label="Thùng đàn – kéo qua các dây để quạt">
+                  <div class="guitar__hole"></div>
+                  <div class="guitar__strings" id="bodyStrings"></div>
+                  <span class="guitar__label">Quạt ở đây ↕</span>
+                </div>
+              </div>
+              <p class="guitar__tip">Bấm <b>hợp âm</b> (hoặc phím <kbd>1</kbd>–<kbd>8</kbd>) để quạt đàn · Kéo lên/xuống trên <b>thùng đàn</b> để tự quạt · Chạm vào <b>cần đàn</b> để gảy từng nốt</p>
+            </div>
+          </div>
+          <p class="studio__credit">Âm thanh mẫu: FluidR3 GM (CC BY 3.0)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="section why" id="why">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__kicker">Vì sao chọn chúng tôi</p>
+          <h2 class="section__title">Học nhạc <span class="hl">vui hơn, gần hơn</span></h2>
+          <p class="section__desc">Học nhạc không chỉ để chơi một nhạc cụ, mà còn giúp các em rèn luyện sự kiên trì, phát triển khả năng cảm thụ âm nhạc, nuôi dưỡng cảm xúc và thêm tự tin trong cuộc sống.</p>
+        </header>
+
+        <div class="why__grid">
+          <div class="feature" data-reveal>
+            <div class="feature__icon">🎯</div>
+            <h3>Lộ trình rõ ràng</h3>
+            <p>Học từ nền tảng, từng bước vững chắc. Phù hợp cả học sinh mới bắt đầu và các em đã biết đàn.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.08s">
+            <div class="feature__icon">🎹</div>
+            <h3>Thực hành mỗi buổi</h3>
+            <p>Học viên được chơi trực tiếp trên nhạc cụ ngay tại lớp, có thầy hướng dẫn và chỉnh sửa tận nơi.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.16s">
+            <div class="feature__icon">⏰</div>
+            <h3>Lịch học linh hoạt</h3>
+            <p>Lớp mở cả 7 ngày, sáng – chiều – tối. Mỗi học viên chủ động chọn 2 buổi/tuần phù hợp với mình.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.24s">
+            <div class="feature__icon">📍</div>
+            <h3>Gần nhà, dễ tìm</h3>
+            <p>Phòng Âm Nhạc dưới khán đài sân vận động xã Nông Sơn, bên trái chợ đêm – Thị trấn Trung Phước.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.32s">
+            <div class="feature__icon">🧠</div>
+            <h3>Phát triển năng khiếu</h3>
+            <p>Giúp các em phát triển năng khiếu, rèn luyện sự tập trung và nuôi dưỡng tình yêu âm nhạc.</p>
+          </div>
+          <div class="feature" data-reveal style="--d:.4s">
+            <div class="feature__icon">🎤</div>
+            <h3>Tự tin biểu diễn</h3>
+            <p>Mục tiêu không chỉ là biết đàn, mà là tự tin chơi nhạc cho gia đình, bạn bè và chính mình.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEACHER ============ -->
+    <section class="section teacher" id="teacher">
+      <div class="container teacher__inner">
+        <div class="teacher__media" data-reveal>
+          <div class="teacher__photo">
+            <img src="assets/images/teacher.jpg" alt="Thầy Tường" loading="lazy" width="556" height="780" />
+          </div>
+          <div class="teacher__stamp">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="circlePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#circlePath">HỌC ÂM NHẠC • THÊM YÊU CUỘC SỐNG • </textPath></text>
+            </svg>
+            <span>♪</span>
+          </div>
+        </div>
+
+        <div class="teacher__content" data-reveal style="--d:.15s">
+          <p class="section__kicker">Người đồng hành</p>
+          <h2 class="section__title">Thầy <span class="hl">Tường</span></h2>
+          <p class="teacher__lead">Với tình yêu dành cho âm nhạc, Thầy Tường mở lớp với mong muốn mang tiếng đàn đến gần hơn với mọi người tại Trung Phước – từ các bạn nhỏ đến người lớn.</p>
+          <blockquote class="quote">
+            “Âm nhạc là hành trình của những ước mơ.”
+          </blockquote>
+          <ul class="teacher__skills">
+            <li><span>Guitar</span><i style="--w:92%"></i></li>
+            <li><span>Organ</span><i style="--w:88%"></i></li>
+            <li><span>Piano</span><i style="--w:85%"></i></li>
+          </ul>
+          <div class="teacher__cta">
+            <a href="#register" class="btn btn--primary">Học cùng Thầy Tường</a>
+            <a href="tel:0339016503" class="btn btn--ghost-dark">📞 0339 016 503</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCATION ============ -->
+    <section class="section location" id="location">
+      <div class="container location__inner">
+        <div class="location__info" data-reveal>
+          <p class="section__kicker">Địa điểm</p>
+          <h2 class="section__title">Có mặt tại <span class="hl">Thị trấn Trung Phước</span></h2>
+
+          <div class="info-card">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            </div>
+            <div>
+              <h4>Phòng Âm Nhạc (phòng chức năng)</h4>
+              <p>Dưới khán đài sân vận động xã Nông Sơn – <b>bên trái chợ đêm</b>, Thị trấn Trung Phước</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9z"/></svg>
+            </div>
+            <div>
+              <h4>Đang tuyển sinh đợt 3</h4>
+              <p>Thứ 2 – Thứ 6: chiều tối · Thứ 7 – CN: sáng 7h – 11h, chiều tối 16h – 21h</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+            </div>
+            <div>
+              <h4>Liên hệ Thầy Tường</h4>
+              <p><a href="tel:0339016503" class="link-strong">0339 016 503</a> · Gọi điện hoặc nhắn Zalo</p>
+            </div>
+          </div>
+
+          <a class="btn btn--ghost-dark" id="directionsBtn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=S%C3%A2n+v%E1%BA%ADn+%C4%91%E1%BB%99ng+N%C3%B4ng+S%C6%A1n+Trung+Ph%C6%B0%E1%BB%9Bc">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+            Chỉ đường bằng Google Maps
+          </a>
+        </div>
+
+        <div class="location__media" data-reveal style="--d:.15s">
+          <figure class="venue">
+            <img src="assets/images/studio.jpg" alt="Sân vận động xã Nông Sơn – nơi đặt Phòng Âm Nhạc" loading="lazy" />
+            <figcaption>Sân vận động xã Nông Sơn</figcaption>
+          </figure>
+          <div class="map">
+            <iframe title="Bản đồ sân vận động xã Nông Sơn" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=S%C3%A2n+v%E1%BA%ADn+%C4%91%E1%BB%99ng+N%C3%B4ng+S%C6%A1n+Trung+Ph%C6%B0%E1%BB%9Bc&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POSTERS ============ -->
+    <section class="section poster-sec">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="section__kicker">Thông báo tuyển sinh</p>
+          <h2 class="section__title">Các đợt <span class="hl">tuyển sinh</span></h2>
+        </header>
+        <div class="posters">
+          <button class="poster poster--wide" data-poster="0" data-reveal aria-label="Xem poster tuyển sinh đợt 3">
+            <img src="assets/images/poster-dot3.jpg" alt="Poster tuyển sinh đợt 3 – mở thêm lớp Thứ 7 – Chủ nhật" loading="lazy" />
+            <span class="poster__tag poster__tag--new">Mới nhất · Đợt 3</span>
+          </button>
+          <button class="poster poster--tall" data-poster="1" data-reveal style="--d:.1s" aria-label="Xem poster tuyển sinh đợt 2">
+            <img src="assets/images/poster-dot2.jpg" alt="Poster tuyển sinh đợt 2 – lịch học Thứ 2 đến Thứ 6" loading="lazy" />
+            <span class="poster__tag">Đợt 2</span>
+          </button>
+          <button class="poster poster--wide2" data-poster="2" data-reveal style="--d:.2s" aria-label="Xem poster tuyển sinh đợt 1">
+            <img src="assets/images/poster-dot1.jpg" alt="Poster tuyển sinh đợt 1" loading="lazy" />
+            <span class="poster__tag">Đợt 1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__inner">
+        <header class="section__head section__head--left" data-reveal>
+          <p class="section__kicker">Hỏi đáp</p>
+          <h2 class="section__title">Câu hỏi <span class="hl">thường gặp</span></h2>
+          <p class="section__desc">Chưa thấy câu trả lời bạn cần? Gọi hoặc nhắn Zalo cho Thầy Tường: <a class="link-strong" href="tel:0339016503">0339 016 503</a>.</p>
+        </header>
+
+        <div class="accordion" data-reveal style="--d:.1s">
+          <details class="acc" open>
+            <summary>Mỗi tuần học mấy buổi? Mỗi buổi bao lâu?</summary>
+            <div class="acc__body"><p>Mỗi học viên chọn <b>2 buổi/tuần</b>, mỗi buổi <b>60 phút</b>. Bạn chủ động chọn khung giờ phù hợp trong <a href="#schedule" class="link-strong">lịch học</a>.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Lớp Thứ 7 – Chủ nhật có học Guitar không?</summary>
+            <div class="acc__body"><p>Lớp Thứ 7 – Chủ nhật (đợt 3) hiện dành cho <b>Piano / Organ</b>. Guitar học vào các buổi chiều tối từ Thứ 2 đến Thứ 6.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Chưa biết gì về nhạc có học được không?</summary>
+            <div class="acc__body"><p>Hoàn toàn được! Lớp phù hợp cho cả học sinh mới bắt đầu và các em đã biết đàn. Thầy hướng dẫn từ những kiến thức nền tảng nhất: tư thế, ngón tay, nốt nhạc và nhịp.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Tôi nên chọn Organ, Piano hay Guitar?</summary>
+            <div class="acc__body"><p><b>Organ</b> phù hợp nếu bạn thích đệm hát với tiết tấu sôi động. <b>Piano</b> giúp xây nền tảng âm nhạc vững chắc. <b>Guitar</b> gọn nhẹ, dễ mang theo để đàn hát cùng bạn bè. Bạn có thể <a href="#try" class="link-strong">thử chơi cả ba loại đàn</a> ngay trên website.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Có cần mua đàn trước khi học không?</summary>
+            <div class="acc__body"><p>Bạn không cần vội mua đàn. Hãy đăng ký và trao đổi với thầy trước – thầy sẽ tư vấn loại đàn phù hợp với nhu cầu và điều kiện của bạn.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Học phí như thế nào?</summary>
+            <div class="acc__body"><p>Phụ huynh và học viên vui lòng nhắn tin hoặc gọi Thầy Tường (<a class="link-strong" href="tel:0339016503">0339 016 503</a>) để được tư vấn học phí và lịch học phù hợp.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGISTER ============ -->
+    <section class="section register" id="register">
+      <div class="container register__inner">
+        <div class="register__intro" data-reveal>
+          <p class="section__kicker">Đăng ký</p>
+          <h2 class="section__title">Đừng bỏ lỡ <span class="hl hl--yellow">đợt tuyển sinh thứ 3!</span></h2>
+          <p class="register__lead">Điền thông tin và chọn 2 buổi học – thầy sẽ liên hệ tư vấn và xác nhận lịch sớm nhất.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-list__icon">📞</span>
+              <div><small>Điện thoại / Zalo Thầy Tường</small><strong><a href="tel:0339016503">0339 016 503</a></strong></div>
+            </li>
+            <li>
+              <span class="contact-list__icon">📍</span>
+              <div><small>Địa điểm</small><strong>Phòng Âm Nhạc – dưới khán đài SVĐ xã Nông Sơn (bên trái chợ đêm)</strong></div>
+            </li>
+            <li>
+              <span class="contact-list__icon">🗓️</span>
+              <div><small>Lịch học</small><strong>Thứ 2 → Chủ nhật · 2 buổi/tuần · 60 phút/buổi</strong></div>
+            </li>
+          </ul>
+
+          <p class="register__script">Hẹn gặp các bạn tại Lớp Nhạc Thầy Tường! ♪</p>
+        </div>
+
+        <form class="form" id="registerForm" novalidate data-reveal style="--d:.15s">
+          <fieldset class="form__group">
+            <legend>Môn học muốn đăng ký *</legend>
+            <div class="pick">
+              <label class="pick__item">
+                <input type="radio" name="course" value="Organ" required />
+                <span><em>🎶</em>Organ</span>
+              </label>
+              <label class="pick__item">
+                <input type="radio" name="course" value="Piano" />
+                <span><em>🎹</em>Piano</span>
+              </label>
+              <label class="pick__item">
+                <input type="radio" name="course" value="Guitar" />
+                <span><em>🎸</em>Guitar</span>
+              </label>
+            </div>
+            <p class="form__error" data-error="course"></p>
+          </fieldset>
+
+          <div class="form__row">
+            <div class="field">
+              <input type="text" id="fName" name="name" placeholder=" " autocomplete="name" required />
+              <label for="fName">Họ và tên học viên *</label>
+              <p class="form__error" data-error="name"></p>
+            </div>
+            <div class="field">
+              <input type="tel" id="fPhone" name="phone" placeholder=" " autocomplete="tel" inputmode="tel" required />
+              <label for="fPhone">SĐT phụ huynh / học viên *</label>
+              <p class="form__error" data-error="phone"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <input type="number" id="fYear" name="birthYear" placeholder=" " min="1940" max="2025" inputmode="numeric" />
+            <label for="fYear">Năm sinh học viên</label>
+            <p class="form__error" data-error="birthYear"></p>
+          </div>
+
+          <fieldset class="form__group sessions" id="sessions">
+            <legend>Chọn 2 buổi học / tuần *</legend>
+            <div class="session" data-session="0">
+              <span class="session__tag">Buổi 1</span>
+              <div class="field field--select">
+                <select name="day1" aria-label="Buổi 1 – ngày"></select>
+              </div>
+              <div class="field field--select">
+                <select name="time1" aria-label="Buổi 1 – giờ"></select>
+              </div>
+            </div>
+            <div class="session" data-session="1">
+              <span class="session__tag">Buổi 2</span>
+              <div class="field field--select">
+                <select name="day2" aria-label="Buổi 2 – ngày"></select>
+              </div>
+              <div class="field field--select">
+                <select name="time2" aria-label="Buổi 2 – giờ"></select>
+              </div>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="advise" id="fAdvise" />
+              <span>Chưa chọn được lịch – nhờ thầy tư vấn</span>
+            </label>
+            <p class="form__error" data-error="sessions"></p>
+          </fieldset>
+
+          <div class="field">
+            <textarea id="fNote" name="note" rows="3" placeholder=" "></textarea>
+            <label for="fNote">Ghi chú (trình độ, câu hỏi…)</label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block" id="submitBtn">
+            <span>Gửi đăng ký</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.1L4 11l9 1-9 1-2 6.3a1 1 0 0 0 1.4 1.1z"/></svg>
+          </button>
+          <p class="form__note">Thông tin của bạn chỉ dùng để Thầy Tường liên hệ tư vấn lớp học.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/images/logo.png" alt="" width="64" height="64" />
+        <div>
+          <p class="footer__name">Lớp Nhạc Thầy Tường</p>
+          <p class="footer__slogan">Kết nối đam mê – khơi nguồn cảm xúc</p>
+        </div>
+      </div>
+      <nav class="footer__links" aria-label="Liên kết chân trang">
+        <a href="#courses">Khóa học</a>
+        <a href="#schedule">Lịch học</a>
+        <a href="#location">Địa điểm</a>
+        <a href="#register">Đăng ký</a>
+      </nav>
+      <div class="footer__social" id="footerSocial"></div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Lớp Nhạc Thầy Tường · Thị trấn Trung Phước · ĐT/Zalo: 0339 016 503</p>
+      <p class="footer__motto">Học âm nhạc – Thêm yêu cuộc sống ♪</p>
+    </div>
+  </footer>
+
+  <!-- Floating actions -->
+  <div class="fab">
+    <a class="fab__btn fab__btn--call" id="fabCall" href="tel:0339016503" aria-label="Gọi Thầy Tường">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+    <button class="fab__btn fab__btn--top" id="toTop" aria-label="Lên đầu trang">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5a1 1 0 0 1 .7.3l6 6a1 1 0 1 1-1.4 1.4L13 8.4V19a1 1 0 1 1-2 0V8.4l-4.3 4.3a1 1 0 0 1-1.4-1.4l6-6A1 1 0 0 1 12 5z"/></svg>
+    </button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Poster tuyển sinh" hidden>
+    <button class="lightbox__close" data-close aria-label="Đóng">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Poster trước">‹</button>
+    <img id="lbImg" src="assets/images/poster-dot3.jpg" alt="Poster tuyển sinh Lớp Nhạc Thầy Tường" />
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Poster sau">›</button>
+  </div>
+
+  <!-- Success modal -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__box">
+      <div class="modal__icon" id="modalIcon">🎉</div>
+      <h3 id="modalTitle">Đăng ký thành công!</h3>
+      <p id="modalText">Cảm ơn bạn đã quan tâm Lớp Nhạc Thầy Tường.</p>
+      <pre class="modal__summary" id="modalSummary"></pre>
+      <p class="modal__label" id="modalLabel">Gửi thông tin cho Thầy Tường qua:</p>
+      <div class="modal__send">
+        <a class="send send--sms" id="smsBtn" href="#">💬<span>Tin nhắn SMS</span></a>
+        <button class="send send--zalo" id="zaloBtn" type="button"><b>Zalo</b><span>Sao chép &amp; mở Zalo</span></button>
+        <a class="send send--call" id="callBtn" href="tel:0339016503">📞<span>Gọi thầy</span></a>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost-dark btn--sm" id="copyBtn">📋 Sao chép thông tin</button>
+        <button class="btn btn--primary btn--sm" data-close>Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
