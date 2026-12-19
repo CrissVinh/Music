@@ -1,0 +1,4 @@
+# Static site: plain HTML/CSS/JS in LopMusic/, no framework or build step.
+[build]
+  publish = "LopMusic"
+  command = ""
