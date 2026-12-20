@@ -802,7 +802,7 @@ const Studio = (function () {
   window.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest("input, textarea, select")) return;
-    if (!tryVisible() || $(".modal:not([hidden]), .lightbox:not([hidden])")) return;
+    if (!tryVisible() || $(".modal:not([hidden])")) return;
     const key = e.key.toLowerCase();
     if (instrument === "piano" && e.key === " ") { e.preventDefault(); if (!e.repeat) Pedal.set(true); return; }
     if (e.repeat) return;
@@ -1247,32 +1247,14 @@ $("#zaloBtn").addEventListener("click", async () => {
   toast(ok ? "Đã sao chép – hãy dán vào khung chat Zalo với thầy" : "Hãy nhắn cho thầy qua Zalo: " + CONFIG.phone);
 });
 
-/* ---------- Lightbox poster ---------- */
-const lightbox = $("#lightbox");
-const posters = $$("[data-poster]").sort((a, b) => a.dataset.poster - b.dataset.poster);
-let lbIndex = 0;
-function showPoster(i) {
-  lbIndex = (i + posters.length) % posters.length;
-  const img = $("img", posters[lbIndex]);
-  $("#lbImg").src = img.src;
-  $("#lbImg").alt = img.alt;
-}
-posters.forEach((p, i) => p.addEventListener("click", () => {
-  showPoster(i); lightbox.hidden = false; document.body.classList.add("no-scroll");
-}));
-$("#lbPrev").addEventListener("click", () => showPoster(lbIndex - 1));
-$("#lbNext").addEventListener("click", () => showPoster(lbIndex + 1));
-
 function closeAll() {
-  modal.hidden = true; lightbox.hidden = true;
+  modal.hidden = true;
   document.body.classList.remove("no-scroll");
 }
 $$("[data-close]").forEach((b) => b.addEventListener("click", closeAll));
-[modal, lightbox].forEach((el) => el.addEventListener("click", (e) => { if (e.target === el) closeAll(); }));
+modal.addEventListener("click", (e) => { if (e.target === modal) closeAll(); });
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeAll();
-  if (!lightbox.hidden && e.key === "ArrowLeft") showPoster(lbIndex - 1);
-  if (!lightbox.hidden && e.key === "ArrowRight") showPoster(lbIndex + 1);
 });
 
 /* ---------- Confetti nốt nhạc ---------- */
